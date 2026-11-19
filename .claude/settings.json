@@ -257,6 +257,17 @@
         ]
       },
       {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe start-docs --doc \"docs/HANDOVER.md#STATE NOW\" --doc \"docs/HANDOVER.md#Five questions\" --hook",
+            "timeout": 10,
+            "statusMessage": "Has this session read its start docs with the Read tool? (W1/W6, CLAUDE.md start routine step 1; Framework lanes/2026-11-19/PLAN-W1-W9-CHECKS.md)"
+          }
+        ]
+      },
+      {
         "matcher": "Bash|PowerShell|Write|Agent|SendMessage",
         "hooks": [
           {
