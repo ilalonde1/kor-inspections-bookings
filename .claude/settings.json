@@ -1,5 +1,8 @@
 {
-  "statusLine": { "type": "command", "command": "C:/KOR-Operations/kor/kor.exe statusline --hook" },
+  "statusLine": {
+    "type": "command",
+    "command": "C:/KOR-Operations/kor/kor.exe statusline --hook"
+  },
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "autoMemoryEnabled": false,
   "env": {
@@ -11,9 +14,15 @@
         "hooks": [
           {
             "type": "command",
-            "command": "C:/KOR-Operations/kor/kor.exe start --module \"KOR Inspections Bookings\" --part record --hook",
+            "command": "C:/KOR-Operations/kor/kor.exe start --module \"KOR Inspections Bookings\" --part record --resume-part --hook",
             "timeout": 30,
-            "statusMessage": "Reading what this module knows: five questions, resume, open issues, stale records, decisions (Knowledge IDE K6)"
+            "statusMessage": "Reading what this module knows: five questions, resume, open issues, stale records, decisions (Knowledge IDE K6); the resume is its own part (row 2092 start-page)"
+          },
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe start --module \"KOR Inspections Bookings\" --part resume --hook",
+            "timeout": 30,
+            "statusMessage": "Reading this module's RESUME whole, on a part of its own (row 2092 start-page)"
           },
           {
             "type": "command",
@@ -23,15 +32,51 @@
           },
           {
             "type": "command",
-            "command": "C:/KOR-Operations/kor/kor.exe start --module \"KOR Inspections Bookings\" --part memory --page 1 --pages 1 --hook",
+            "command": "C:/KOR-Operations/kor/kor.exe start --module \"KOR Inspections Bookings\" --part memory --index --page 1 --pages 4 --hook",
             "timeout": 30,
-            "statusMessage": "Reading this module's memory from the DB, page 1 only: the small start (row 1893); kor recall brings the rest at the moment of acting"
+            "statusMessage": "Reading this module's memory as an index, page 1 of 4: Office decisions whole, other records by id and name, legacy newest 10 (row 2196 part B; row 2092 start-page)"
           },
           {
             "type": "command",
-            "command": "C:/KOR-Operations/kor/kor.exe start --module \"KOR Inspections Bookings\" --part board --owner \"Inspections Bookings\" --hook",
+            "command": "C:/KOR-Operations/kor/kor.exe start --module \"KOR Inspections Bookings\" --part memory --index --page 2 --pages 4 --hook",
             "timeout": 30,
-            "statusMessage": "Reading this lead's rows off the board (the source of truth; Knowledge IDE K6)"
+            "statusMessage": "Reading this module's memory as an index, page 2 of 4: Office decisions whole, other records by id and name, legacy newest 10 (row 2196 part B; row 2092 start-page)"
+          },
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe start --module \"KOR Inspections Bookings\" --part memory --index --page 3 --pages 4 --hook",
+            "timeout": 30,
+            "statusMessage": "Reading this module's memory as an index, page 3 of 4: Office decisions whole, other records by id and name, legacy newest 10 (row 2196 part B; row 2092 start-page)"
+          },
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe start --module \"KOR Inspections Bookings\" --part memory --index --page 4 --pages 4 --hook",
+            "timeout": 30,
+            "statusMessage": "Reading this module's memory as an index, page 4 of 4: Office decisions whole, other records by id and name, legacy newest 10 (row 2196 part B; row 2092 start-page)"
+          },
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe start --module \"KOR Inspections Bookings\" --part records --newest 10 --hook",
+            "timeout": 30,
+            "statusMessage": "Reading this module's records: per kind its count and the newest 10 ids and names; the rest by kor recall (row 2092 start-page)"
+          },
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe start --module \"KOR Inspections Bookings\" --part board --owner \"Inspections Bookings\" --page 1 --pages 3 --hook",
+            "timeout": 30,
+            "statusMessage": "Reading this lead's rows off the board, page 1 of 3 (the source of truth; Knowledge IDE K6; row 2092 start-page)"
+          },
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe start --module \"KOR Inspections Bookings\" --part board --owner \"Inspections Bookings\" --page 2 --pages 3 --hook",
+            "timeout": 30,
+            "statusMessage": "Reading this lead's rows off the board, page 2 of 3 (the source of truth; Knowledge IDE K6; row 2092 start-page)"
+          },
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe start --module \"KOR Inspections Bookings\" --part board --owner \"Inspections Bookings\" --page 3 --pages 3 --hook",
+            "timeout": 30,
+            "statusMessage": "Reading this lead's rows off the board, page 3 of 3 (the source of truth; Knowledge IDE K6; row 2092 start-page)"
           }
         ]
       },
