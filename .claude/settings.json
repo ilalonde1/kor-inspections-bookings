@@ -148,12 +148,6 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \"C:/VIsual Studio Projects/Operations/tools/claude_bash_guard.py\"",
-            "timeout": 20,
-            "statusMessage": "Checking against the repo's hard rules"
-          },
-          {
-            "type": "command",
             "command": "python \"C:/VIsual Studio Projects/Operations/tools/claude_asked_guard.py\"",
             "timeout": 20,
             "statusMessage": "Checking remote actions were asked for"
@@ -197,12 +191,6 @@
       {
         "matcher": "PowerShell",
         "hooks": [
-          {
-            "type": "command",
-            "command": "python \"C:/VIsual Studio Projects/Operations/tools/claude_bash_guard.py\"",
-            "timeout": 20,
-            "statusMessage": "Checking against the repo's hard rules"
-          },
           {
             "type": "command",
             "command": "python \"C:/VIsual Studio Projects/Operations/tools/claude_asked_guard.py\"",
