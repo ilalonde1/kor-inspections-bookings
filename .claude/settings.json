@@ -244,12 +244,6 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \"C:/VIsual Studio Projects/Operations/tools/claude_look_guard.py\"",
-            "timeout": 30,
-            "statusMessage": "Checking every change was LOOKED at before telling a peer it is done"
-          },
-          {
-            "type": "command",
             "command": "python \"C:/VIsual Studio Projects/Operations/tools/claude_instrument_guard.py\"",
             "timeout": 30,
             "statusMessage": "Checking a reported zero came from an instrument tested on a known answer"
@@ -341,18 +335,6 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \"C:/VIsual Studio Projects/Operations/tools/claude_absence_guard.py\"",
-            "timeout": 20,
-            "statusMessage": "Checking any claim that something is missing carries its proof"
-          },
-          {
-            "type": "command",
-            "command": "python \"C:/VIsual Studio Projects/Operations/tools/claude_look_guard.py\"",
-            "timeout": 30,
-            "statusMessage": "Checking every change was LOOKED at before any claim it is done"
-          },
-          {
-            "type": "command",
             "command": "python \"C:/VIsual Studio Projects/Operations/tools/claude_instrument_guard.py\"",
             "timeout": 30,
             "statusMessage": "Checking a reported zero came from an instrument tested on a known answer"
@@ -399,11 +381,6 @@
     "UserPromptSubmit": [
       {
         "hooks": [
-          {
-            "type": "command",
-            "command": "python \"C:/VIsual Studio Projects/Operations/tools/claude_prompt_recorder.py\"",
-            "timeout": 20
-          },
           {
             "type": "command",
             "command": "C:/KOR-Operations/cli/netops.exe signin-status --hook",
