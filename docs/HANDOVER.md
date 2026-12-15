@@ -21,19 +21,18 @@
 
 ## Five questions to answer before any work
 1. **Where do things stand?** The STATE NOW block above, the board rows for this repo, `git status` / `git log`.
-2. **What is next, in order?** Not set. It is the repo owner's (Ian's) to decide; this handover does not invent a
-   plan. The only recorded candidate is the deferred Teams meeting feature, blocked on Ian's Azure AD grant.
+2. **What is next, in order?** The open board rows, owner "Inspections Bookings". Anything else is Ian's to decide.
 3. **Three traps:**
    - `Kor.Inspections.App/appsettings.json` and `appsettings.Production.json` are git-tracked with real secrets
-     (memory: Graph and AzureAd client secrets, SQL password, Deltek DSN). Never echo them, never "clean them up"
+     (Graph and AzureAd client secrets, SQL password, Deltek DSN). Never echo them, never "clean them up"
      unasked; rotation is Ian's call.
+   - Booking times are stored in UTC and converted with `InspectionRules:TimeZoneId`. Changing that zone moves
+     every stored booking on screen unless a migration moves the stored times with it.
    - SQL Server here is case-insensitive collation: a `col <> LOWER(col)` check returns 0 rows whatever the data.
-     Force `COLLATE Latin1_General_BIN` (memory `feedback_sql_collation.md`).
-   - Work goes on `develop`, merged to `main`; no feature branches (memory `feedback_branching_workflow.md`). Publish
-     the csproj, not the folder, or the test project lands in the build.
-4. **Who owns what?** This repo's lead: the code, tests, handover and board rows. The Framework lead: the framework
-   (start routine, guards, handover shape). Codex: bounded tasks from a lead only, diffs verified before commit.
-   Ian: pushes to GitHub, deploys to KOR-APP01, Azure AD and secret rotation.
-5. **What must you not touch?** The live site on KOR-APP01: no `scripts/deploy-bookings.ps1` run (or `-Rollback`)
-   without Ian's yes. No push to GitHub without Ian's yes. `.claude/settings.local.json`, the tracked appsettings
-   secrets, and the memory files are not yours to change unasked.
+     Force `COLLATE Latin1_General_BIN`.
+4. **Who owns what?** This repo's lead: the code, tests, handover, board rows, pushes of reviewed commits, and
+   deploys Ian has asked for. The Framework lead: the framework (start routine, guards, handover shape). Codex:
+   bounded tasks from a lead only. Ian: the yes for a deploy, Azure AD, secret rotation.
+5. **What must you not touch?** The live site without Ian's yes, and after hours only. `.claude/settings.local.json`
+   and the tracked appsettings secrets are not yours to change unasked. Work goes on `develop`, merged to `main`;
+   no feature branches. Publish the csproj, not the folder, or the test project lands in the build.
