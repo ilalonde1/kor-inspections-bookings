@@ -1,23 +1,26 @@
 # KOR Inspections Bookings - HANDOVER
 
-## STATE NOW - 14 Dec 2026 22:50 BCDT (`date`), written by the Inspections Bookings lead. Read first.
+## STATE NOW - 14 Dec 2026 23:18 BCDT (`date`), written by the Inspections Bookings lead. Read first.
 
 - **What it is:** the public field-review booking site, `bookings.korstructural.com`. ASP.NET Core 8 Razor Pages
   (`Kor.Inspections.App`), xUnit tests in `Kor.Inspections.Tests`, Playwright e2e under
   `Kor.Inspections.App/tests/e2e`. Deploy with `scripts/deploy-bookings.ps1`.
-- **Live:** B60 (code `cb5604a`), deployed 14 Dec 22:49; 97 of 97 files matched. Backup on KOR-APP01:
-  `C:\inetpub\_backup\bookings-20261214-224925` (B59). B58 was never deployed.
+- **Live:** B61 (code `2c83ce9`), deployed 14 Dec 23:17; 97 of 97 files matched. Backup on KOR-APP01:
+  `C:\inetpub\_backup\bookings-20261214-231741` (B60). B58 was never deployed.
 - **Clock (row 1243):** the app uses "British Columbia Standard Time" (UTC-7 all winter). Migration
   `20261215053223_ShiftBookingsToBcTime` moved the 329 bookings from 1 Nov on back one hour in UTC, so their clock
-  times did not change. Rolling back to B59 leaves it in place. **Rolling back to B57 or older also needs
+  times did not change. Rolling back to B59 or B60 leaves it in place. **Rolling back to B57 or older also needs
   `dotnet ef database update DropRedundantBookingIndexes`**, or every booking since 1 Nov shows an hour early.
 - **Deploys with a migration:** the deploy script does not apply migrations. Run `dotnet ef database update` from
   `Kor.Inspections.App` (it targets the live database).
 - **Assign drop-down (Griffin):** `InspectionRules:FirstInspectorEmails` in `appsettings.json` lists who comes first
   (Ken Rodgers, Tyler Viesulas); everyone else is A-Z.
-- **Tests:** 152 passed on 14 Dec. The classes using `SqlServerFixture` (LocalDB) were not run: office rule #115289.
+- **Tests:** 154 passed on 14 Dec. The classes using `SqlServerFixture` (LocalDB) were not run: office rule #115289.
 - **Browser tests:** they cannot run now: their sign-in account (e2e-admin) was disabled 19 Nov. How to run them is in `tests/e2e/README.md`.
-- **Open:** board rows 10265 (deploy script to C#) and 10266 (live site writes no log: Ian said yes 14 Dec to Modify for the app pool account on the logs folder only; not applied yet).
+- **Live log:** `logs/app` on KOR-APP01, written since 14 Dec 23:11; the app pool account has Modify on `logs` only.
+- **Security keys:** form and sign-in keys are kept in `C:\inetpub\bookings-keys` on KOR-APP01 (`DataProtection:KeyFolder`), readable by
+  SYSTEM, Administrators and the app pool account only. Do not delete it: open forms and Admin sign-ins depend on it.
+- **Open:** board row 10265 (deploy script to C#).
 - **Waiting:** Teams meeting for "(Virtual)" inspectors, on an Azure AD grant only Ian can make.
 
 ## Five questions to answer before any work
