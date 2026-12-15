@@ -31,6 +31,7 @@ builder.Services.AddAuthorization(options =>
     options.AddPolicy("HealthzAccess", policy =>
         policy.RequireAuthenticatedUser());
 });
+builder.Services.AddPersistentKeys(builder.Configuration);
 builder.Services.AddMemoryCache();
 
 builder.Services.AddScoped<ProjectProfileService>();
