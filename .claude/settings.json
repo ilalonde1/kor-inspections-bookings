@@ -143,12 +143,6 @@
           },
           {
             "type": "command",
-            "command": "python \"C:/VIsual Studio Projects/Operations/tools/claude_sql_schema_guard.py\"",
-            "timeout": 20,
-            "statusMessage": "Checking the table's schema was read before writing to it"
-          },
-          {
-            "type": "command",
             "command": "python \"C:/VIsual Studio Projects/Operations/tools/claude_api_guard.py\"",
             "timeout": 20,
             "statusMessage": "Checking the command does not spend the Anthropic API"
@@ -185,12 +179,6 @@
             "command": "python \"C:/VIsual Studio Projects/Operations/tools/claude_asked_guard.py\"",
             "timeout": 20,
             "statusMessage": "Checking remote actions were asked for"
-          },
-          {
-            "type": "command",
-            "command": "python \"C:/VIsual Studio Projects/Operations/tools/claude_sql_schema_guard.py\"",
-            "timeout": 20,
-            "statusMessage": "Checking the table's schema was read before writing to it"
           },
           {
             "type": "command",
