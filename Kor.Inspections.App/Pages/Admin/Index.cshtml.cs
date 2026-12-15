@@ -5,11 +5,13 @@ using System.Linq;
 using System.Threading.Tasks;
 using Kor.Inspections.App.Data;
 using Kor.Inspections.App.Data.Models;
+using Kor.Inspections.App.Options;
 using Kor.Inspections.App.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 
 namespace Kor.Inspections.App.Pages.Admin
 {
@@ -23,14 +25,17 @@ namespace Kor.Inspections.App.Pages.Admin
         private readonly BookingService _bookingService;
         private readonly DeltekProjectService _deltekProjectService;
         private readonly ILogger<IndexModel> _logger;
+        private readonly IReadOnlyList<string> _firstInspectorEmails;
 
         public IndexModel(
             InspectionsContext db,
             TimeRuleService timeRules,
             BookingService bookingService,
             DeltekProjectService deltekProjectService,
-            ILogger<IndexModel> logger)
+            ILogger<IndexModel> logger,
+            IOptions<InspectionRulesOptions>? rules = null)
         {
+            _firstInspectorEmails = rules?.Value.FirstInspectorEmails ?? new List<string>();
             _db = db;
             _timeRules = timeRules;
             _bookingService = bookingService;
@@ -849,10 +854,9 @@ namespace Kor.Inspections.App.Pages.Admin
         {
             var tz = _timeRules.TimeZone;
 
-            Inspectors = await _db.Inspectors
-                .Where(i => i.Enabled)
-                .OrderBy(i => i.DisplayName)
-                .ToListAsync();
+            Inspectors = InspectorOrdering.ForAssignment(
+                await _db.Inspectors.Where(i => i.Enabled).ToListAsync(),
+                _firstInspectorEmails);
 
             var inspectorsByEmail = Inspectors
                 .Where(i => !string.IsNullOrWhiteSpace(i.Email))

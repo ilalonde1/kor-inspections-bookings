@@ -1,0 +1,302 @@
+{
+  "statusLine": {
+    "type": "command",
+    "command": "C:/KOR-Operations/kor/kor.exe statusline --hook"
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "autoMemoryEnabled": false,
+  "env": {
+    "CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION": "1000"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe start --module \"KOR Inspections Bookings\" --part record --resume-part --hook",
+            "timeout": 30,
+            "statusMessage": "Reading what this module knows: five questions, resume, open issues, stale records, decisions (Knowledge IDE K6); the resume is its own part (row 2092 start-page)"
+          },
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe start --module \"KOR Inspections Bookings\" --part resume --hook",
+            "timeout": 30,
+            "statusMessage": "Reading this module's RESUME whole, on a part of its own (row 2092 start-page)"
+          },
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe start --module \"KOR Inspections Bookings\" --part state --hook",
+            "timeout": 30,
+            "statusMessage": "Reading the module's STATE NOW from its handover at HEAD (Knowledge IDE K6, board row 1198)"
+          },
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe start --module \"KOR Inspections Bookings\" --part memory --index --page 1 --pages 4 --hook",
+            "timeout": 30,
+            "statusMessage": "Reading this module's memory as an index, page 1 of 4: Office decisions whole, other records by id and name, legacy newest 10 (row 2196 part B; row 2092 start-page)"
+          },
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe start --module \"KOR Inspections Bookings\" --part memory --index --page 2 --pages 4 --hook",
+            "timeout": 30,
+            "statusMessage": "Reading this module's memory as an index, page 2 of 4: Office decisions whole, other records by id and name, legacy newest 10 (row 2196 part B; row 2092 start-page)"
+          },
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe start --module \"KOR Inspections Bookings\" --part memory --index --page 3 --pages 4 --hook",
+            "timeout": 30,
+            "statusMessage": "Reading this module's memory as an index, page 3 of 4: Office decisions whole, other records by id and name, legacy newest 10 (row 2196 part B; row 2092 start-page)"
+          },
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe start --module \"KOR Inspections Bookings\" --part memory --index --page 4 --pages 4 --hook",
+            "timeout": 30,
+            "statusMessage": "Reading this module's memory as an index, page 4 of 4: Office decisions whole, other records by id and name, legacy newest 10 (row 2196 part B; row 2092 start-page)"
+          },
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe start --module \"KOR Inspections Bookings\" --part records --newest 10 --hook",
+            "timeout": 30,
+            "statusMessage": "Reading this module's records: per kind its count and the newest 10 ids and names; the rest by kor recall (row 2092 start-page)"
+          },
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe start --module \"KOR Inspections Bookings\" --part board --owner \"Inspections Bookings\" --page 1 --pages 3 --hook",
+            "timeout": 30,
+            "statusMessage": "Reading this lead's rows off the board, page 1 of 3 (the source of truth; Knowledge IDE K6; row 2092 start-page)"
+          },
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe start --module \"KOR Inspections Bookings\" --part board --owner \"Inspections Bookings\" --page 2 --pages 3 --hook",
+            "timeout": 30,
+            "statusMessage": "Reading this lead's rows off the board, page 2 of 3 (the source of truth; Knowledge IDE K6; row 2092 start-page)"
+          },
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe start --module \"KOR Inspections Bookings\" --part board --owner \"Inspections Bookings\" --page 3 --pages 3 --hook",
+            "timeout": 30,
+            "statusMessage": "Reading this lead's rows off the board, page 3 of 3 (the source of truth; Knowledge IDE K6; row 2092 start-page)"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe capture-start --hook",
+            "timeout": 15,
+            "statusMessage": "Recording this session's start in the module record (Knowledge IDE K4)"
+          },
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe enroll-check --hook",
+            "timeout": 30,
+            "statusMessage": "Is every framework hook still wired here, and is session capture reaching the DB? (kor enroll-check, board row 1209)"
+          }
+        ]
+      }
+    ],
+    "FileChanged": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe fresh --file-changed --hook",
+            "timeout": 15,
+            "statusMessage": "Is a changed file the source of a current record? (Knowledge IDE K5/K6; matcher omitted so every watchPaths file fires it)"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Write|Edit|MultiEdit|NotebookEdit|SendMessage",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe enforce --module \"KOR Inspections Bookings\" --hook",
+            "timeout": 15,
+            "statusMessage": "Checking the call against the recorded lessons (Knowledge IDE K7: brain.Check)"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell|WebFetch|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe stall --module \"KOR Inspections Bookings\" --hook",
+            "timeout": 15,
+            "statusMessage": "Has this target failed twice in a row? (G1 stall guard, board row 1308)"
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe context --module \"KOR Inspections Bookings\" --hook",
+            "timeout": 10,
+            "statusMessage": "How full is this session's context? WARN at 300k and every 100k, STOP at 850k: only the handover then (G5, board row 1474)"
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe start-docs --doc \"docs/HANDOVER.md#STATE NOW\" --doc \"docs/HANDOVER.md#Five questions\" --hook",
+            "timeout": 10,
+            "statusMessage": "Has this session read its start docs with the Read tool? (W1/W6, CLAUDE.md start routine step 1; Framework lanes/2026-11-19/PLAN-W1-W9-CHECKS.md)"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell|Write|Agent|SendMessage",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe recall --hook",
+            "timeout": 15,
+            "statusMessage": "Ranked recall: the records and board rows that match this action (row 1893)"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe capture-check --hook",
+            "timeout": 30,
+            "statusMessage": "Asking once per turn what it found - a failed run, a pipeline outcome, Ian's decision, a diagnosis - and once per new commit what it taught (row 1393, Knowledge IDE K4)"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe context --module \"KOR Inspections Bookings\" --hook",
+            "timeout": 10,
+            "statusMessage": "At STOP, is the handover written? (G5, board row 1474)"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe recall --hook --push-back",
+            "timeout": 15,
+            "statusMessage": "Push-back: does the reply contradict a decision of Ian's (row 1893)"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/cli/netops.exe signin-status --hook",
+            "timeout": 10,
+            "statusMessage": "Is the NetworkOps sign-in about to lapse?"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe context --module \"KOR Inspections Bookings\" --hook",
+            "timeout": 10,
+            "statusMessage": "Is this session at its context line? (G5, board row 1474)"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe recall --hook",
+            "timeout": 15,
+            "statusMessage": "Ranked recall: the records and board rows that match this prompt (row 1893)"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/VIsual Studio Projects/Operations/tools/claude_bash_sample_guard.py\"",
+            "timeout": 20,
+            "statusMessage": "Marking truncated output as a sample"
+          }
+        ]
+      },
+      {
+        "matcher": "Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/VIsual Studio Projects/Operations/tools/claude_grep_sample_guard.py\"",
+            "timeout": 20,
+            "statusMessage": "Marking a truncated search as a sample"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe capture-tool --hook",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe capture-tool --hook",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe capture-compact --hook",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/KOR-Operations/kor/kor.exe capture-end --hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
