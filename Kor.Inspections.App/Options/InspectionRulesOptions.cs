@@ -19,7 +19,7 @@ namespace Kor.Inspections.App.Options
         public string WorkEnd { get; set; } = "16:00";
 
         [Required]
-        public string TimeZoneId { get; set; } = "Pacific Standard Time";
+        public string TimeZoneId { get; set; } = "British Columbia Standard Time";
 
         /// <summary>
         /// Company closures on top of BC statutory holidays (which are built in).
@@ -27,6 +27,12 @@ namespace Kor.Inspections.App.Options
         /// weekend; "yyyy-MM-dd" is a one-off date.
         /// </summary>
         public List<string> ClosedDates { get; set; } = new();
+
+        /// <summary>
+        /// Emails of the inspectors listed first in the admin assign drop-down, in this
+        /// order. Everyone else follows alphabetically.
+        /// </summary>
+        public List<string> FirstInspectorEmails { get; set; } = new();
 
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {

@@ -154,7 +154,7 @@ public class TimeRuleServiceTests
     [InlineData("2026-11-23 15:00", "2026-11-25")] // Mon after cutoff -> Wed
     public void GetAllowedDateRangeUtcNow_PinnedClock_ReturnsExpectedMinDate(string localNow, string expectedMin)
     {
-        var zone = TimeZoneInfo.FindSystemTimeZoneById("Pacific Standard Time");
+        var zone = TimeZoneInfo.FindSystemTimeZoneById("British Columbia Standard Time");
         var service = TimeRuleServiceTestFactory.CreateAt(zone, DateTime.Parse(localNow));
 
         var result = service.GetAllowedDateRangeUtcNow();
@@ -165,7 +165,7 @@ public class TimeRuleServiceTests
     [Fact]
     public void GetAvailableSlotsForDate_OnWeekend_MondayHasNoSlotsAndTuesdayDoes()
     {
-        var zone = TimeZoneInfo.FindSystemTimeZoneById("Pacific Standard Time");
+        var zone = TimeZoneInfo.FindSystemTimeZoneById("British Columbia Standard Time");
         var service = TimeRuleServiceTestFactory.CreateAt(zone, new DateTime(2026, 11, 21, 9, 0, 0));
 
         Assert.Empty(service.GetAvailableSlotsForDate(new DateOnly(2026, 11, 23), []));
@@ -180,7 +180,7 @@ public class TimeRuleServiceTests
     [InlineData("2026-10-07 15:00", "2026-10-09")] // Wed after cutoff -> Fri (any later weekend is open)
     public void GetNonBusinessDayMinDateUtcNow_PinnedClock_UsesCalendarDayCutoff(string localNow, string expectedMin)
     {
-        var zone = TimeZoneInfo.FindSystemTimeZoneById("Pacific Standard Time");
+        var zone = TimeZoneInfo.FindSystemTimeZoneById("British Columbia Standard Time");
         var service = TimeRuleServiceTestFactory.CreateAt(zone, DateTime.Parse(localNow));
 
         Assert.Equal(DateOnly.Parse(expectedMin), service.GetNonBusinessDayMinDateUtcNow());
@@ -189,7 +189,7 @@ public class TimeRuleServiceTests
     [Fact]
     public void GetAvailableSlotsForDate_Saturday_OnlyReturnsSlotsWhenWeekendAllowed()
     {
-        var zone = TimeZoneInfo.FindSystemTimeZoneById("Pacific Standard Time");
+        var zone = TimeZoneInfo.FindSystemTimeZoneById("British Columbia Standard Time");
         var service = TimeRuleServiceTestFactory.CreateAt(zone, new DateTime(2026, 10, 9, 9, 0, 0)); // Fri morning
         var saturday = new DateOnly(2026, 10, 10);
         var weekendMin = service.GetNonBusinessDayMinDateUtcNow();

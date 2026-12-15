@@ -5,12 +5,12 @@ namespace Kor.Inspections.Tests.Services;
 
 /// <summary>
 /// Booking-notice rules with BC statutory holidays (Griffin, Oct 2026). All times
-/// are Pacific local with a pinned clock and the 2 p.m. cutoff; Boxing Day is a
+/// are BC local with a pinned clock and the 2 p.m. cutoff; Boxing Day is a
 /// configured closure as in appsettings.json.
 /// </summary>
 public class BusinessDayRuleTests
 {
-    private static readonly TimeZoneInfo Pacific = TimeZoneInfo.FindSystemTimeZoneById("Pacific Standard Time");
+    private static readonly TimeZoneInfo Pacific = TimeZoneInfo.FindSystemTimeZoneById("British Columbia Standard Time");
     private static readonly List<string> Closures = ["12-26"];
 
     private static TimeRuleService At(string localNow) =>
@@ -65,17 +65,17 @@ public class BusinessDayRuleTests
     }
 
     [Theory]
-    // DST ends Sun 2026-11-01 (UTC-7 -> UTC-8). 21:59Z on Mon Nov 2 is 1:59pm PST
-    // (before cutoff); if the old PDT offset were wrongly used it would be 2:59pm.
-    [InlineData("2026-11-02T21:59:00Z", "2026-11-03")]
-    [InlineData("2026-11-02T22:00:00Z", "2026-11-04")]
-    // Friday before the change, still PDT: 20:59Z = 1:59pm.
+    // BC stayed on UTC-7 on 2026-11-01. 20:59Z on Mon Nov 2 is 1:59pm (before cutoff);
+    // the old "Pacific Standard Time" zone (UTC-8) would read 21:00Z as 1:00pm.
+    [InlineData("2026-11-02T20:59:00Z", "2026-11-03")]
+    [InlineData("2026-11-02T21:00:00Z", "2026-11-04")]
+    // Friday before that date, same offset: 20:59Z = 1:59pm.
     [InlineData("2026-10-30T20:59:00Z", "2026-11-02")]
     [InlineData("2026-10-30T21:00:00Z", "2026-11-03")]
     // DST starts Sun 2026-03-08 (UTC-8 -> UTC-7). 20:59Z on Mon Mar 9 is 1:59pm PDT.
     [InlineData("2026-03-09T20:59:00Z", "2026-03-10")]
     [InlineData("2026-03-09T21:00:00Z", "2026-03-11")]
-    public void MinDate_UsesPacificOffsetAcrossDaylightSavingChanges(string utcNow, string expectedMin)
+    public void MinDate_UsesBcOffsetAcrossClockChanges(string utcNow, string expectedMin)
     {
         var service = TimeRuleServiceTestFactory.CreateAtUtc(
             Pacific, DateTime.Parse(utcNow, null, System.Globalization.DateTimeStyles.AdjustToUniversal));
@@ -129,5 +129,16 @@ public class BusinessDayRuleTests
         Assert.Equal(
             new[] { new DateOnly(2026, 10, 10), new DateOnly(2026, 10, 11), new DateOnly(2026, 10, 12) },
             days);
+    }
+
+    [Fact]
+    public void DefaultTimeZone_IsBc_AndAWinterMorningSlotIsStoredAtUtcMinus7()
+    {
+        var zone = TimeZoneInfo.FindSystemTimeZoneById(new Kor.Inspections.App.Options.InspectionRulesOptions().TimeZoneId);
+        var service = TimeRuleServiceTestFactory.Create(zone, cutoffHourLocal: 14);
+
+        Assert.Equal(
+            new DateTime(2026, 12, 15, 14, 30, 0),
+            service.ConvertLocalToUtc(new DateOnly(2026, 12, 15), new TimeOnly(7, 30)));
     }
 }
