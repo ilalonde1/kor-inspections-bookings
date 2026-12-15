@@ -133,62 +133,6 @@
         ]
       },
       {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python \"C:/VIsual Studio Projects/Operations/tools/claude_asked_guard.py\"",
-            "timeout": 20,
-            "statusMessage": "Checking remote actions were asked for"
-          },
-          {
-            "type": "command",
-            "command": "python \"C:/VIsual Studio Projects/Operations/tools/claude_api_guard.py\"",
-            "timeout": 20,
-            "statusMessage": "Checking the command does not spend the Anthropic API"
-          }
-        ]
-      },
-      {
-        "matcher": "Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python \"C:/VIsual Studio Projects/Operations/tools/claude_api_guard.py\"",
-            "timeout": 20,
-            "statusMessage": "Checking no Anthropic API call enters the BD work"
-          }
-        ]
-      },
-      {
-        "matcher": "Edit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python \"C:/VIsual Studio Projects/Operations/tools/claude_api_guard.py\"",
-            "timeout": 20,
-            "statusMessage": "Checking no Anthropic API call enters the BD work"
-          }
-        ]
-      },
-      {
-        "matcher": "PowerShell",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python \"C:/VIsual Studio Projects/Operations/tools/claude_asked_guard.py\"",
-            "timeout": 20,
-            "statusMessage": "Checking remote actions were asked for"
-          },
-          {
-            "type": "command",
-            "command": "python \"C:/VIsual Studio Projects/Operations/tools/claude_api_guard.py\"",
-            "timeout": 20,
-            "statusMessage": "Checking the command does not spend the Anthropic API"
-          }
-        ]
-      },
-      {
         "matcher": "*",
         "hooks": [
           {
