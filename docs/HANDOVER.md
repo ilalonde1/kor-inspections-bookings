@@ -1,6 +1,6 @@
 # KOR Inspections Bookings - HANDOVER
 
-## STATE NOW - 14 Dec 2026 22:50 BCDT (`date`), written by the Inspections Bookings lead. Read first.
+## STATE NOW - 14 Dec 2026 23:12 BCDT (`date`), written by the Inspections Bookings lead. Read first.
 
 - **What it is:** the public field-review booking site, `bookings.korstructural.com`. ASP.NET Core 8 Razor Pages
   (`Kor.Inspections.App`), xUnit tests in `Kor.Inspections.Tests`, Playwright e2e under
@@ -17,7 +17,9 @@
   (Ken Rodgers, Tyler Viesulas); everyone else is A-Z.
 - **Tests:** 152 passed on 14 Dec. The classes using `SqlServerFixture` (LocalDB) were not run: office rule #115289.
 - **Browser tests:** they cannot run now: their sign-in account (e2e-admin) was disabled 19 Nov. How to run them is in `tests/e2e/README.md`.
-- **Open:** board rows 10265 (deploy script to C#) and 10266 (live site writes no log: Ian said yes 14 Dec to Modify for the app pool account on the logs folder only; not applied yet).
+- **Live log:** `logs/app` on KOR-APP01, written since 14 Dec 23:11; the app pool account has Modify on `logs` only.
+- **Open:** board rows 10265 (deploy script to C#), 10266 (one check left: `logs` survives the next deploy) and 10283
+  (the live site keeps its security keys in memory only, so a restart breaks open booking forms and Admin sign-ins).
 - **Waiting:** Teams meeting for "(Virtual)" inspectors, on an Azure AD grant only Ian can make.
 
 ## Five questions to answer before any work
