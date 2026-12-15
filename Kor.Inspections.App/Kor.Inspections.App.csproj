@@ -34,4 +34,11 @@
 	  </Content>
 	</ItemGroup>
 
+	<!-- Test files and development settings stay out of the published site. -->
+	<ItemGroup>
+	  <Content Remove="tests\**" />
+	  <None Remove="tests\**" />
+	  <Content Update="appsettings.Development.json" CopyToPublishDirectory="Never" />
+	</ItemGroup>
+
 </Project>
