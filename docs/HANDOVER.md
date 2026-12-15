@@ -1,6 +1,6 @@
 # KOR Inspections Bookings - HANDOVER
 
-## STATE NOW - 14 Dec 2026 22:36 BCDT (`date`), written by the Inspections Bookings lead. Read first.
+## STATE NOW - 14 Dec 2026 22:44 BCDT (`date`), written by the Inspections Bookings lead. Read first.
 
 - **What it is:** the public field-review booking site, `bookings.korstructural.com`. ASP.NET Core 8 Razor Pages
   (`Kor.Inspections.App`), xUnit tests in `Kor.Inspections.Tests`, Playwright e2e under
@@ -16,7 +16,10 @@
 - **Assign drop-down (Griffin):** `InspectionRules:FirstInspectorEmails` in `appsettings.json` lists who comes first
   (Ken Rodgers, Tyler Viesulas); everyone else is A-Z.
 - **Tests:** 152 passed on 14 Dec. The classes using `SqlServerFixture` (LocalDB) were not run: office rule #115289.
-- **Open:** Teams meeting for "(Virtual)" inspectors, waiting on an Azure AD grant only Ian can make. Client text
+- **On develop, not live:** `84d4d2c` keeps test files and development settings out of the package; it goes with the next build.
+- **Browser tests:** they cannot run now: their sign-in account (e2e-admin) was disabled 19 Nov. How to run them is in `tests/e2e/README.md`.
+- **Open:** board rows 10265 (deploy script to C#) and 10266 (live site writes no log). Two old git stashes are Ian's to keep or drop.
+  Teams meeting for "(Virtual)" inspectors, waiting on an Azure AD grant only Ian can make. Client text
   still says "2:00 p.m. Pacific" (Index, Manage, confirmation email); Ian to say if it should read "BC time".
 
 ## Five questions to answer before any work
