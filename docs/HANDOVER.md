@@ -1,26 +1,23 @@
 # KOR Inspections Bookings - HANDOVER
 
-## STATE NOW - 2 Nov 2026 16:10 BCDT (`date`), written by a Framework F1 helper at enrollment. Read first.
-
-**The Inspections Bookings lead has not run a session under this handover yet.** At its first close it replaces this
-block with its own state. Until then, these are the verified facts:
+## STATE NOW - 14 Dec 2026 22:36 BCDT (`date`), written by the Inspections Bookings lead. Read first.
 
 - **What it is:** the public field-review booking site, `bookings.korstructural.com`. ASP.NET Core 8 Razor Pages
-  (`Kor.Inspections.App`, solution `Kor.Inspections.App/Kor.Inspections.App.sln`), xUnit tests in
-  `Kor.Inspections.Tests`, Playwright e2e under `Kor.Inspections.App/tests/e2e`. Deploy script
-  `scripts/deploy-bookings.ps1`; the publish convention is in memory `project_publish_runbook.md`.
-- **Git, read 16:10:** branch `develop` at `f50771f` (28 Oct 13:20, "Holiday calendar: handle observed days across
-  the year boundary"), equal to `origin/develop`. `main` is `5de397c` (merge of develop, 28 Oct 14:03), equal to
-  `origin/main`, same tree as develop. Working tree clean before enrollment. Only remote: `origin` on GitHub
-  (`ilalonde1/kor-inspections-bookings`); no KOR-FS01 remote. Nothing unpushed except the enrollment commit.
-- **Live:** KOR-APP01 IIS site, `C:\inetpub\bookings.korstructural.com`. Its `Kor.Inspections.App.dll` (mtime
-  28 Oct 13:21) has the same MD5 as `_Publish\Inspections Site\B57` (read 2 Nov 16:10) - live is B57 = develop
-  `f50771f`, as the memory says.
-- **Open item in memory, not started:** Teams meeting for "(Virtual)" inspectors (`project_teams_meeting_feature.md`),
-  deferred on an Azure AD permission grant only Ian can make.
-- **Framework:** enrolled 2 Nov - start routine in `CLAUDE.md`, 25 guard hooks in `.claude/settings.json` (KOR.Drafter's set less its
-  Drafter-only plan-doc check)
-  (`.claude/settings.local.json` is Ian's and untouched), this handover.
+  (`Kor.Inspections.App`), xUnit tests in `Kor.Inspections.Tests`, Playwright e2e under
+  `Kor.Inspections.App/tests/e2e`. Deploy with `scripts/deploy-bookings.ps1`.
+- **Live:** B59 (code `3364ecb`), deployed 14 Dec 22:35; 102 of 102 files matched. Backup on KOR-APP01:
+  `C:\inetpub\_backup\bookings-20261214-223553`. B58 was an earlier package of the same work, never deployed.
+- **Clock (row 1243):** the app uses "British Columbia Standard Time" (UTC-7 all winter). Migration
+  `20261215053223_ShiftBookingsToBcTime` moved the 329 bookings from 1 Nov on back one hour in UTC, so their clock
+  times did not change. **Rolling back to B57 or older also needs
+  `dotnet ef database update DropRedundantBookingIndexes`**, or every booking since 1 Nov shows an hour early.
+- **Deploys with a migration:** the deploy script does not apply migrations. Run `dotnet ef database update` from
+  `Kor.Inspections.App` (it targets the live database).
+- **Assign drop-down (Griffin):** `InspectionRules:FirstInspectorEmails` in `appsettings.json` lists who comes first
+  (Ken Rodgers, Tyler Viesulas); everyone else is A-Z.
+- **Tests:** 152 passed on 14 Dec. The classes using `SqlServerFixture` (LocalDB) were not run: office rule #115289.
+- **Open:** Teams meeting for "(Virtual)" inspectors, waiting on an Azure AD grant only Ian can make. Client text
+  still says "2:00 p.m. Pacific" (Index, Manage, confirmation email); Ian to say if it should read "BC time".
 
 ## Five questions to answer before any work
 1. **Where do things stand?** The STATE NOW block above, the board rows for this repo, `git status` / `git log`.
